@@ -1,0 +1,111 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Order {{ order.order_number }} — Yala Peak{% endblock %}
+
+{% block extra_style %}
+        .page-section {
+            padding: 64px 0 96px;
+        }
+
+        .confirm-card {
+            max-width: 640px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .confirm-check {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background-color: rgba(6, 78, 59, 0.3);
+            color: #6EE7B7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .confirm-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .confirm-number {
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+
+        .confirm-number strong {
+            color: var(--text-primary);
+        }
+
+        .order-summary-card {
+            background-color: rgba(28, 29, 33, 0.92);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: left;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-top: 16px;
+        }
+
+        .next-steps {
+            margin-top: 28px;
+            color: var(--text-muted);
+            font-size: 0.9375rem;
+            line-height: 1.6;
+        }
+{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="container confirm-card">
+        <div class="confirm-check">
+            <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <h1 class="confirm-title">Thank you, {{ order.customer_name }}!</h1>
+        <p class="confirm-number">Order <strong>{{ order.order_number }}</strong> has been received.</p>
+
+        <div class="order-summary-card">
+            {% for item in order.items.all %}
+            <div class="summary-line">
+                <span>{{ item.quantity }} × {{ item.product_name }}</span>
+                <span>${{ item.subtotal }}</span>
+            </div>
+            {% endfor %}
+            <div class="summary-total">
+                <span>Total ({{ order.get_payment_method_display }})</span>
+                <span>${{ order.total }}</span>
+            </div>
+        </div>
+
+        <p class="next-steps">
+            We'll call you at {{ order.phone }} within 24 hours to confirm your order and delivery
+            details.
+            {% if order.payment_method == 'BANK' %}
+                We'll share our bank account details on that call so you can complete the transfer.
+            {% else %}
+                Payment is cash on delivery when your order arrives.
+            {% endif %}
+        </p>
+
+        <p style="margin-top:24px;"><a href="{% url 'home' %}" style="text-decoration: underline; color: var(--text-secondary);">Continue shopping</a></p>
+    </div>
+</section>
+{% endblock %}

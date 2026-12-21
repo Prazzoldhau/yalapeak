@@ -1,0 +1,188 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Checkout — Yala Peak{% endblock %}
+
+{% block extra_style %}
+        .page-section {
+            padding: 48px 0 96px;
+        }
+
+        .page-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
+            margin-bottom: 32px;
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .field input[type="text"],
+        .field input[type="email"],
+        .field input[type="tel"],
+        .field textarea {
+            width: 100%;
+            background-color: var(--surface);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 0.9375rem;
+            font-family: inherit;
+        }
+
+        .field textarea {
+            resize: vertical;
+        }
+
+        .field .errorlist {
+            list-style: none;
+            color: #FCA5A5;
+            font-size: 0.8125rem;
+            margin-top: 6px;
+        }
+
+        .payment-options {
+            display: flex;
+            gap: 16px;
+        }
+
+        .payment-options label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 12px 16px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+
+        .order-summary-card {
+            background-color: rgba(28, 29, 33, 0.92);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .order-summary-card h2 {
+            font-size: 1rem;
+            margin-bottom: 16px;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-top: 16px;
+        }
+
+        @media (max-width: 900px) {
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="container">
+        <h1 class="page-title">Checkout</h1>
+        <div class="checkout-grid">
+            <form method="POST" novalidate>
+                {% csrf_token %}
+
+                <div class="field">
+                    <label for="{{ form.customer_name.id_for_label }}">Full name</label>
+                    {{ form.customer_name }}
+                    {{ form.customer_name.errors }}
+                </div>
+
+                <div class="field">
+                    <label for="{{ form.phone.id_for_label }}">Phone</label>
+                    {{ form.phone }}
+                    {{ form.phone.errors }}
+                </div>
+
+                <div class="field">
+                    <label for="{{ form.email.id_for_label }}">Email (optional)</label>
+                    {{ form.email }}
+                    {{ form.email.errors }}
+                </div>
+
+                <div class="field">
+                    <label for="{{ form.address.id_for_label }}">Delivery address</label>
+                    {{ form.address }}
+                    {{ form.address.errors }}
+                </div>
+
+                <div class="field">
+                    <label for="{{ form.city.id_for_label }}">City (optional)</label>
+                    {{ form.city }}
+                    {{ form.city.errors }}
+                </div>
+
+                <div class="field">
+                    <label>Payment method</label>
+                    <div class="payment-options">
+                        {% for radio in form.payment_method %}
+                            <label>{{ radio.tag }} {{ radio.choice_label }}</label>
+                        {% endfor %}
+                    </div>
+                    {{ form.payment_method.errors }}
+                </div>
+
+                <div class="field">
+                    <label for="{{ form.note.id_for_label }}">Order note (optional)</label>
+                    {{ form.note }}
+                </div>
+
+                <button type="submit" class="btn-primary">Place Order</button>
+            </form>
+
+            <div class="order-summary-card">
+                <h2>Order Summary</h2>
+                {% for item in items %}
+                <div class="summary-line">
+                    <span>{{ item.quantity }} × {{ item.product.name }}</span>
+                    <span>${{ item.subtotal }}</span>
+                </div>
+                {% endfor %}
+                <div class="summary-total">
+                    <span>Total</span>
+                    <span>${{ total }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

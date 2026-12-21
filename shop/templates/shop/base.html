@@ -1,0 +1,273 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Yala Peak{% endblock %}</title>
+    <style>
+        :root {
+            --charcoal: #141517;
+            --surface: #1C1D21;
+            --surface-hover: #24252A;
+            --crimson: #C8232C;
+            --crimson-hover: #A81C24;
+            --text-primary: #FFFFFF;
+            --text-secondary: #D4D4D8;
+            --text-muted: #A1A1AA;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--charcoal);
+            background-image: url("data:image/svg+xml,%3Csvg width='600' height='600' viewBox='0 0 600 600' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 120 Q 150 60 300 140 T 600 100 M0 240 Q 180 180 320 260 T 600 220 M0 380 Q 140 310 290 400 T 600 350 M0 500 Q 160 440 340 510 T 600 480 M120 0 Q 80 150 160 300 T 110 600 M380 0 Q 320 180 410 340 T 360 600' fill='none' stroke='%23ffffff' stroke-opacity='0.035' stroke-width='1.5'/%3E%3C/svg%3E");
+            color: var(--text-primary);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background-color: rgba(20, 21, 23, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-inner {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: color 0.2s;
+        }
+
+        .brand-logo:hover svg {
+            color: var(--crimson);
+        }
+
+        .brand-logo svg {
+            width: 28px;
+            height: 28px;
+            transition: color 0.2s;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .nav-actions button, .nav-actions a {
+            background: none;
+            border: none;
+            color: inherit;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s;
+        }
+
+        .nav-actions button:hover, .nav-actions a:hover {
+            color: var(--text-primary);
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--crimson);
+            color: #FFFFFF;
+            font-size: 0.875rem;
+            font-weight: 600;
+            padding: 14px 28px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(200, 35, 44, 0.25);
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--crimson-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--surface);
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 600;
+            padding: 14px 28px;
+            border-radius: 6px;
+            border: 1px solid var(--border-subtle);
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--surface-hover);
+            color: var(--text-primary);
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.6875rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+
+        .badge-light {
+            background-color: rgba(6, 78, 59, 0.7);
+            color: #6EE7B7;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+        }
+
+        .badge-medium {
+            background-color: rgba(30, 58, 138, 0.7);
+            color: #93C5FD;
+            border: 1px solid rgba(59, 130, 246, 0.35);
+        }
+
+        .badge-heavy {
+            background-color: rgba(127, 29, 29, 0.7);
+            color: #FCA5A5;
+            border: 1px solid rgba(239, 68, 68, 0.35);
+        }
+
+        .badge-elite {
+            background-color: #27272A;
+            color: #D4D4D8;
+            border: 1px solid rgba(161, 161, 170, 0.35);
+        }
+
+        .messages {
+            list-style: none;
+            padding: 16px 24px 0;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .messages li {
+            margin-bottom: 8px;
+        }
+
+        .messages .badge {
+            margin-bottom: 0;
+            padding: 8px 14px;
+            font-size: 0.8125rem;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+
+        {% block extra_style %}{% endblock %}
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header>
+        <div class="container nav-inner">
+            <a href="{% url 'home' %}" class="brand-logo">
+                <svg viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 20L11 4L17 14L21 8L30 20H22L18 14L14 20H2Z" fill="currentColor"/>
+                </svg>
+                <span>Yala Peak</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="{% url 'home' %}#shop">Shop</a>
+                <a href="#guide">Resistance Guide</a>
+                <a href="#story">Our Story</a>
+                <a href="#tech">Technology</a>
+                <a href="#community">Community</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" aria-label="Search">
+                    <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </button>
+                <a href="#" aria-label="Account">
+                    <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </a>
+                <a href="{% url 'view_cart' %}">
+                    <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                    <span>Cart (<span id="cart-count">{{ cart_count|default:"0" }}</span>)</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    {% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+        <li><span class="badge {% if message.tags == 'success' %}badge-light{% elif message.tags == 'error' %}badge-heavy{% elif message.tags == 'warning' %}badge-elite{% else %}badge-medium{% endif %}">{{ message }}</span></li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+</body>
+</html>
